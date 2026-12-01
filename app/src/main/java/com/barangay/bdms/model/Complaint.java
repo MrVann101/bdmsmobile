@@ -49,6 +49,13 @@ public class Complaint {
     @SerializedName("resolvedAt")
     private OffsetDateTime resolvedAt;
 
+    // Optional safe resident display fields joined on staff queue queries
+    @SerializedName("residentName")
+    private String residentName;
+
+    @SerializedName("residentMobile")
+    private String residentMobile;
+
     public Complaint() {
     }
 
@@ -95,4 +102,6 @@ public class Complaint {
     public String getStaffResponse() { return staffResponse; }
     public OffsetDateTime getCreatedAt() { return createdAt; }
     public OffsetDateTime getResolvedAt() { return resolvedAt; }
+    public String getResidentName() { return residentName; }
+    public String getResidentMobile() { return residentMobile; }
 }

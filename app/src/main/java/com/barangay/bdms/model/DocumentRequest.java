@@ -82,6 +82,19 @@ public class DocumentRequest {
     @SerializedName("completedAt")
     private OffsetDateTime completedAt;
 
+    // Optional safe resident display fields joined on staff queue/detail queries
+    @SerializedName("residentName")
+    private String residentName;
+
+    @SerializedName("residentPurok")
+    private String residentPurok;
+
+    @SerializedName("residentEmail")
+    private String residentEmail;
+
+    @SerializedName("residentMobile")
+    private String residentMobile;
+
     public DocumentRequest() {
     }
 
@@ -133,4 +146,8 @@ public class DocumentRequest {
     public UUID getProcessedBy() { return processedBy; }
     public OffsetDateTime getCreatedAt() { return createdAt; }
     public OffsetDateTime getCompletedAt() { return completedAt; }
+    public String getResidentName() { return residentName; }
+    public String getResidentPurok() { return residentPurok; }
+    public String getResidentEmail() { return residentEmail; }
+    public String getResidentMobile() { return residentMobile; }
 }

@@ -74,6 +74,26 @@ async function sendNotificationEmail({
     };
 }
 
+function escapeHtml(value) {
+    return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+async function cancelNotification(notificationId, client = db) {
+    const result = await client.query(
+        `UPDATE notifications
+         SET "deliveryStatus" = 'cancelled'
+         WHERE "notificationId" = $1 AND "deliveryStatus" = 'pending'
+         RETURNING *`,
+        [notificationId]
+    );
+    return result.rows[0] || null;
+}
+
 async function notifyUser({
     userId,
     email = null,
@@ -105,7 +125,7 @@ async function notifyUser({
             toEmail: email,
             subject: subject || title,
             text: text || message,
-            html: html || `<p>${message}</p>`,
+            html: html || `<p>${escapeHtml(message)}</p>`,
             attachments
         });
     }
@@ -163,6 +183,7 @@ module.exports = {
     emitToUser,
     pushInApp,
     sendNotificationEmail,
+    cancelNotification,
     notifyUser,
     broadcastToPurok
 };

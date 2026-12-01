@@ -1,6 +1,7 @@
 package com.barangay.bdms.model;
 
 import com.google.gson.annotations.SerializedName;
+
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
@@ -26,6 +27,16 @@ public class ReliefDistribution {
     @SerializedName("createdAt")
     private OffsetDateTime createdAt;
 
+    // Optional safe resident display fields joined on staff queries
+    @SerializedName("residentName")
+    private String residentName;
+
+    @SerializedName("residentMobile")
+    private String residentMobile;
+
+    public ReliefDistribution() {
+    }
+
     public ReliefDistribution(UUID distributionId, UUID reportId, UUID residentId,
                               String purok, String itemsGiven, UUID distributedBy) {
         this.distributionId = distributionId;
@@ -41,6 +52,13 @@ public class ReliefDistribution {
         return itemsGiven + " given to resident " + residentId + " (" + purok + ")";
     }
 
-    public UUID getResidentId() { return residentId; }
     public UUID getDistributionId() { return distributionId; }
+    public UUID getReportId() { return reportId; }
+    public UUID getResidentId() { return residentId; }
+    public String getPurok() { return purok; }
+    public String getItemsGiven() { return itemsGiven; }
+    public UUID getDistributedBy() { return distributedBy; }
+    public OffsetDateTime getCreatedAt() { return createdAt; }
+    public String getResidentName() { return residentName; }
+    public String getResidentMobile() { return residentMobile; }
 }
