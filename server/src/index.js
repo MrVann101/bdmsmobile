@@ -10,6 +10,7 @@ const { getJwtSecret } = require('./middleware/auth');
 const { isValidUuid } = require('./utils/validators');
 const { handleUploadError } = require('./middleware/uploadMiddleware');
 const notificationService = require('./services/notificationService');
+const { startSlaEscalationJob } = require('./jobs/slaEscalationJob');
 
 const app = express();
 const server = http.createServer(app);
@@ -42,12 +43,14 @@ const { authenticateToken } = require('./middleware/auth');
 
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/profiles', require('./routes/profiles'));
+app.use('/api/residents', require('./routes/residents'));
 app.use('/api/puroks', require('./routes/puroks'));
 app.get('/api/document-types', authenticateToken, documentsRouter.listDocumentTypes);
 app.use('/api/document-requests', documentsRouter);
 app.use('/api/complaints', require('./routes/complaints'));
 app.use('/api/announcements', require('./routes/announcements'));
 app.use('/api/emergency-reports', require('./routes/emergencies'));
+app.use('/api/relief-distributions', require('./routes/reliefDistributions'));
 app.use('/api/notifications', require('./routes/notifications'));
 app.use('/api/certificate-templates', require('./routes/certificateTemplates'));
 app.use('/api/audit-logs', require('./routes/auditLogs'));
@@ -98,6 +101,7 @@ io.on('connection', (socket) => {
 
 const PORT = process.env.PORT || 5000;
 if (require.main === module) {
+    startSlaEscalationJob();
     server.listen(PORT, () => {
         console.log(`BDMS Backend Server running on port ${PORT}`);
     });

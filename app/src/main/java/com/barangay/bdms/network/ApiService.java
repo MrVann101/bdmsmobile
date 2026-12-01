@@ -103,10 +103,16 @@ public interface ApiService {
     @PATCH("notifications/{id}/read")
     Call<Notification> markNotificationRead(@Path("id") String id);
 
-    // === MEMBER 2 & 3 (Preserved Staff / Admin Endpoints) ===
+    // === MEMBER 2 (Staff Operational Endpoints: S1-S7, S10) ===
 
-    @POST("puroks")
-    Call<Purok> createPurok(@Body Map<String, String> body);
+    @GET("residents/search")
+    Call<List<Profile>> searchResidents(@Query("q") String query, @Query("purok") String purok);
+
+    @POST("residents/walk-in")
+    Call<WalkInRegistrationResponse> registerWalkInResident(@Body Map<String, Object> body);
+
+    @POST("document-requests/walk-in")
+    Call<DocumentRequest> createWalkInDocumentRequest(@Body Map<String, Object> body);
 
     @PATCH("document-requests/{id}")
     Call<DocumentRequest> updateDocumentRequestStatus(@Path("id") String id, @Body Map<String, Object> body);
@@ -136,6 +142,9 @@ public interface ApiService {
     Call<ReliefDistribution> dispatchRelief(@Body Map<String, Object> body);
 
     // === MEMBER 3 (Admin Endpoints) ===
+
+    @POST("puroks")
+    Call<Purok> createPurok(@Body Map<String, String> body);
 
     @GET("notifications")
     Call<List<Notification>> getAllNotifications(@Query("deliveryStatus") String deliveryStatus);

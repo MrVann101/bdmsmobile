@@ -34,6 +34,13 @@ public class EmergencyReport {
     @SerializedName("createdAt")
     private OffsetDateTime createdAt;
 
+    // Optional safe resident display fields joined on staff queries
+    @SerializedName("residentName")
+    private String residentName;
+
+    @SerializedName("residentMobile")
+    private String residentMobile;
+
     public EmergencyReport() {
     }
 
@@ -62,4 +69,6 @@ public class EmergencyReport {
     public String getPhotoUrl() { return photoUrl; }
     public String getStatus() { return status; }
     public OffsetDateTime getCreatedAt() { return createdAt; }
+    public String getResidentName() { return residentName; }
+    public String getResidentMobile() { return residentMobile; }
 }

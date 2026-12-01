@@ -153,6 +153,52 @@ public class BdmsRepository {
         return apiService.markNotificationRead(id);
     }
 
+    // === MEMBER 2 (Staff Operational Methods: S1-S7, S10) ===
+
+    public Call<DocumentRequest> verifyClearance(String id, Map<String, Object> body) {
+        return apiService.verifyClearance(id, body);
+    }
+
+    public Call<DocumentRequest> updateDocumentRequest(String id, Map<String, Object> body) {
+        return apiService.updateDocumentRequestStatus(id, body);
+    }
+
+    public Call<DocumentRequest> createWalkInDocumentRequest(Map<String, Object> body) {
+        return apiService.createWalkInDocumentRequest(body);
+    }
+
+    public Call<Complaint> resolveComplaint(String id, Map<String, Object> body) {
+        return apiService.resolveComplaint(id, body);
+    }
+
+    public Call<Announcement> createAnnouncement(Map<String, Object> body) {
+        return apiService.createAnnouncement(body);
+    }
+
+    public Call<Map<String, List<EmergencyReport>>> getEmergencyReportsGroupedByPurok() {
+        return apiService.getEmergencyReportsGroupedByPurok();
+    }
+
+    public Call<EmergencyReport> verifyEmergencyReport(String id) {
+        return apiService.verifyEmergencyReport(id);
+    }
+
+    public Call<List<ReliefDistribution>> getReliefDistributions(String reportId) {
+        return apiService.getReliefDistributions(reportId);
+    }
+
+    public Call<ReliefDistribution> dispatchRelief(Map<String, Object> body) {
+        return apiService.dispatchRelief(body);
+    }
+
+    public Call<List<Profile>> searchResidents(@Nullable String query, @Nullable String purok) {
+        return apiService.searchResidents(query, purok);
+    }
+
+    public Call<WalkInRegistrationResponse> registerWalkInResident(Map<String, Object> body) {
+        return apiService.registerWalkInResident(body);
+    }
+
     // === MEMBER 3 (Admin Governance & Configuration) ===
 
     public Call<List<AuditLog>> getAuditLogs(@Nullable String action, @Nullable String query) {

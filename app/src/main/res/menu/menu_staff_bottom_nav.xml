@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 4 Staff operational tabs only. Member 3 appends the 5th Admin tab dynamically for admin accounts. -->
+    <item
+        android:id="@+id/staffDashboardFragment"
+        android:icon="@drawable/ic_nav_home"
+        android:title="Dashboard" />
+    <item
+        android:id="@+id/staffComplaintQueueFragment"
+        android:icon="@drawable/ic_nav_complaints"
+        android:title="Complaints" />
+    <item
+        android:id="@+id/emergencyResponseDashboardFragment"
+        android:icon="@drawable/ic_nav_emergency"
+        android:title="Emergency" />
+    <item
+        android:id="@+id/announcementComposerFragment"
+        android:icon="@drawable/ic_nav_announcements"
+        android:title="Announce" />
+</menu>

@@ -74,6 +74,15 @@ async function sendNotificationEmail({
     };
 }
 
+function escapeHtml(value) {
+    return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 async function notifyUser({
     userId,
     email = null,
@@ -105,7 +114,7 @@ async function notifyUser({
             toEmail: email,
             subject: subject || title,
             text: text || message,
-            html: html || `<p>${message}</p>`,
+            html: html || `<p>${escapeHtml(message)}</p>`,
             attachments
         });
     }

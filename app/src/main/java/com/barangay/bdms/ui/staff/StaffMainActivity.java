@@ -7,6 +7,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.Toast;
 
+import androidx.annotation.IdRes;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.navigation.NavController;
@@ -27,7 +28,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Single host Activity for Staff and Admin roles.
+ * Single host Activity for Staff and Admin roles (nav_graph_staff).
  * Builds BottomNavigationView programmatically from SessionManager.getRole():
  *  - staff: 4 tabs ONLY (Dashboard, Complaints, Emergency, Announcements) — Admin tab omitted completely.
  *  - admin: same 4 tabs PLUS 5th "Admin" tab opening AdminHubFragment (S13).
@@ -35,6 +36,7 @@ import java.util.Set;
 public class StaffMainActivity extends AppCompatActivity {
 
     public static final String EXTRA_OPEN_ADMIN_TAB = "extra_open_admin_tab";
+    public static final String EXTRA_START_DESTINATION = "extra_start_destination";
 
     private static final Set<Integer> STAFF_TOP_LEVEL_DESTINATIONS = new HashSet<>(Arrays.asList(
             R.id.staffDashboardFragment,
@@ -129,11 +131,23 @@ public class StaffMainActivity extends AppCompatActivity {
             }
         });
 
-        if (savedInstanceState == null
-                && isAdminSession
-                && getIntent() != null
-                && getIntent().getBooleanExtra(EXTRA_OPEN_ADMIN_TAB, false)) {
-            navigateTopLevel(R.id.adminHubFragment, null);
+        if (savedInstanceState == null && getIntent() != null) {
+            if (isAdminSession && getIntent().getBooleanExtra(EXTRA_OPEN_ADMIN_TAB, false)) {
+                navigateTopLevel(R.id.adminHubFragment, null);
+            } else {
+                int startDest = getIntent().getIntExtra(EXTRA_START_DESTINATION, 0);
+                if (startDest != 0 && startDest != R.id.staffDashboardFragment) {
+                    if (STAFF_TOP_LEVEL_DESTINATIONS.contains(startDest)
+                            || (isAdminSession && startDest == R.id.adminHubFragment)) {
+                        navigateTopLevel(startDest, null);
+                    } else if (!ADMIN_ONLY_DESTINATIONS.contains(startDest) || isAdminSession) {
+                        try {
+                            navController.navigate(startDest);
+                        } catch (IllegalArgumentException | IllegalStateException ignored) {
+                        }
+                    }
+                }
+            }
         }
     }
 
@@ -176,6 +190,30 @@ public class StaffMainActivity extends AppCompatActivity {
     protected void onDestroy() {
         ApiClient.setSessionExpiredListener(null);
         super.onDestroy();
+    }
+
+    public void selectBottomTab(@IdRes int destinationId, @Nullable Bundle args) {
+        navigateTopLevel(destinationId, args);
+    }
+
+    public void openWalkInFlow() {
+        if (navController == null) return;
+        try {
+            navController.navigate(R.id.walkInSearchFragment);
+        } catch (IllegalArgumentException | IllegalStateException ignored) {
+        }
+    }
+
+    public void openDocumentRequestQueue(@Nullable String initialStatus) {
+        if (navController == null) return;
+        Bundle args = new Bundle();
+        if (initialStatus != null) {
+            args.putString(StaffRequestQueueFragment.ARG_INITIAL_STATUS, initialStatus);
+        }
+        try {
+            navController.navigate(R.id.staffRequestQueueFragment, args);
+        } catch (IllegalArgumentException | IllegalStateException ignored) {
+        }
     }
 
     public boolean navigateTopLevel(int destinationId, @Nullable Bundle args) {

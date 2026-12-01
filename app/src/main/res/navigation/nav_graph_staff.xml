@@ -4,27 +4,115 @@
     android:id="@+id/nav_graph_staff"
     app:startDestination="@id/staffDashboardFragment">
 
-    <!-- === MEMBER 2 (Staff Operational Tabs: S1–S7, S10) === -->
+    <!-- === MEMBER 2 (Staff Operational Screens: S1-S7, S10) === -->
 
+    <!-- S1: Staff Dashboard -->
     <fragment
         android:id="@+id/staffDashboardFragment"
         android:name="com.barangay.bdms.ui.staff.StaffDashboardFragment"
-        android:label="Dashboard" />
+        android:label="Staff Dashboard">
+        <action
+            android:id="@+id/action_staffDashboard_to_requestQueue"
+            app:destination="@id/staffRequestQueueFragment" />
+        <action
+            android:id="@+id/action_staffDashboard_to_requestDetail"
+            app:destination="@id/staffRequestDetailFragment" />
+        <action
+            android:id="@+id/action_staffDashboard_to_complaintQueue"
+            app:destination="@id/staffComplaintQueueFragment" />
+        <action
+            android:id="@+id/action_staffDashboard_to_emergencyDashboard"
+            app:destination="@id/emergencyResponseDashboardFragment" />
+        <action
+            android:id="@+id/action_staffDashboard_to_walkInSearch"
+            app:destination="@id/walkInSearchFragment" />
+    </fragment>
 
+    <!-- S2: Document Request Queue -->
+    <fragment
+        android:id="@+id/staffRequestQueueFragment"
+        android:name="com.barangay.bdms.ui.staff.StaffRequestQueueFragment"
+        android:label="Document Requests">
+        <action
+            android:id="@+id/action_staffRequestQueue_to_requestDetail"
+            app:destination="@id/staffRequestDetailFragment" />
+        <action
+            android:id="@+id/action_staffRequestQueue_to_walkInSearch"
+            app:destination="@id/walkInSearchFragment" />
+    </fragment>
+
+    <!-- S2: Document Request Detail -->
+    <fragment
+        android:id="@+id/staffRequestDetailFragment"
+        android:name="com.barangay.bdms.ui.staff.StaffRequestDetailFragment"
+        android:label="Request Detail" />
+
+    <!-- S3: Complaint Queue -->
     <fragment
         android:id="@+id/staffComplaintQueueFragment"
         android:name="com.barangay.bdms.ui.staff.StaffComplaintQueueFragment"
-        android:label="Complaints" />
+        android:label="Complaint Queue" />
 
-    <fragment
-        android:id="@+id/emergencyResponseDashboardFragment"
-        android:name="com.barangay.bdms.ui.staff.EmergencyResponseDashboardFragment"
-        android:label="Emergency" />
-
+    <!-- S4: Announcement Composer -->
     <fragment
         android:id="@+id/announcementComposerFragment"
         android:name="com.barangay.bdms.ui.staff.AnnouncementComposerFragment"
         android:label="Announcements" />
+
+    <!-- S5: Emergency Response Dashboard -->
+    <fragment
+        android:id="@+id/emergencyResponseDashboardFragment"
+        android:name="com.barangay.bdms.ui.staff.EmergencyResponseDashboardFragment"
+        android:label="Emergency Response">
+        <action
+            android:id="@+id/action_emergencyDashboard_to_detail"
+            app:destination="@id/emergencyReportDetailFragment" />
+    </fragment>
+
+    <!-- S6: Emergency Report Detail -->
+    <fragment
+        android:id="@+id/emergencyReportDetailFragment"
+        android:name="com.barangay.bdms.ui.staff.EmergencyReportDetailFragment"
+        android:label="Emergency Detail">
+        <action
+            android:id="@+id/action_emergencyDetail_to_reliefDispatch"
+            app:destination="@id/reliefDispatchFragment" />
+    </fragment>
+
+    <!-- S7: Relief Dispatch -->
+    <fragment
+        android:id="@+id/reliefDispatchFragment"
+        android:name="com.barangay.bdms.ui.staff.ReliefDispatchFragment"
+        android:label="Relief Dispatch" />
+
+    <!-- S10 Step 1: Walk-In Search -->
+    <fragment
+        android:id="@+id/walkInSearchFragment"
+        android:name="com.barangay.bdms.ui.staff.WalkInSearchFragment"
+        android:label="Walk-In Search">
+        <action
+            android:id="@+id/action_walkInSearch_to_register"
+            app:destination="@id/walkInRegisterFragment" />
+        <action
+            android:id="@+id/action_walkInSearch_to_request"
+            app:destination="@id/walkInRequestFragment" />
+    </fragment>
+
+    <!-- S10 Step 2: Walk-In Register -->
+    <fragment
+        android:id="@+id/walkInRegisterFragment"
+        android:name="com.barangay.bdms.ui.staff.WalkInRegisterFragment"
+        android:label="Walk-In Register">
+        <action
+            android:id="@+id/action_walkInRegister_to_request"
+            app:destination="@id/walkInRequestFragment" />
+    </fragment>
+
+    <!-- S10 Step 3: Walk-In Document Request -->
+    <fragment
+        android:id="@+id/walkInRequestFragment"
+        android:name="com.barangay.bdms.ui.staff.WalkInRequestFragment"
+        android:label="Walk-In Request" />
 
     <!-- === MEMBER 3 (Admin Governance Screens: S13, S8, S9, S11, S12, S14) === -->
 

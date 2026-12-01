@@ -1,6 +1,7 @@
 package com.barangay.bdms.model;
 
 import com.google.gson.annotations.SerializedName;
+
 import java.util.UUID;
 
 public class StaffMember extends Profile {
@@ -17,8 +18,8 @@ public class StaffMember extends Profile {
         this.position = position;
     }
 
-    public boolean canProcessRequests() { return isActive(); }
-    public boolean canDispatchRelief() { return isActive(); }
-    public boolean isAdmin() { return "admin".equals(role); }
+    public boolean canProcessRequests() { return isActive() && isStaffOrAdmin(); }
+    public boolean canDispatchRelief() { return isActive() && isStaffOrAdmin(); }
+    public boolean isAdmin() { return "admin".equalsIgnoreCase(role); }
     public String getPosition() { return position; }
 }

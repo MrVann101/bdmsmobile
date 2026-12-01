@@ -1,22 +1,22 @@
 package com.barangay.bdms.ui.staff;
 
+import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Toast;
-import androidx.appcompat.app.AppCompatActivity;
-import com.barangay.bdms.R;
-import com.google.android.material.button.MaterialButton;
 
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.barangay.bdms.R;
+
+/**
+ * Legacy compatibility redirector to StaffMainActivity (S10 WalkInSearchFragment).
+ */
 public class WalkInSearchActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.screen_staff_s10_walkin);
-
-        MaterialButton btnSelectRequest = findViewById(R.id.btnSelectRequest);
-        if (btnSelectRequest != null) {
-            btnSelectRequest.setOnClickListener(v -> {
-                Toast.makeText(this, "Resident selected for walk-in request (Step 3)...", Toast.LENGTH_SHORT).show();
-            });
-        }
+        Intent intent = new Intent(this, StaffMainActivity.class);
+        intent.putExtra(StaffMainActivity.EXTRA_START_DESTINATION, R.id.walkInSearchFragment);
+        startActivity(intent);
+        finish();
     }
 }

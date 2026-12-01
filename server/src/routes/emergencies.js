@@ -3,6 +3,8 @@ const db = require('../config/db');
 const { authenticateToken, requireRole } = require('../middleware/auth');
 const { emergencyRateLimit } = require('../middleware/rateLimitMiddleware');
 const { uploadEmergencyPhoto, getUploadRelativePath } = require('../middleware/uploadMiddleware');
+const { writeAuditLog } = require('../services/auditLogService');
+const notificationService = require('../services/notificationService');
 const { isValidUuid, unlinkFilesSafe } = require('../utils/validators');
 
 const router = express.Router();
@@ -67,7 +69,14 @@ router.get('/', authenticateToken, async (req, res) => {
             return res.json(result.rows);
         }
 
-        const result = await db.query('SELECT * FROM "emergencyReports" ORDER BY "createdAt" DESC');
+        const result = await db.query(
+            `SELECT e.*,
+                    p."fullName" AS "residentName",
+                    p."mobileNumber" AS "residentMobile"
+             FROM "emergencyReports" e
+             JOIN profiles p ON p.id = e."userId"
+             ORDER BY e."createdAt" DESC`
+        );
         return res.json(result.rows);
     } catch (err) {
         console.error('Error fetching emergency reports:', err);
@@ -77,7 +86,14 @@ router.get('/', authenticateToken, async (req, res) => {
 
 router.get('/grouped-by-purok', authenticateToken, requireRole('staff', 'admin'), async (_req, res) => {
     try {
-        const result = await db.query('SELECT * FROM "emergencyReports" ORDER BY "createdAt" DESC');
+        const result = await db.query(
+            `SELECT e.*,
+                    p."fullName" AS "residentName",
+                    p."mobileNumber" AS "residentMobile"
+             FROM "emergencyReports" e
+             JOIN profiles p ON p.id = e."userId"
+             ORDER BY e."createdAt" DESC`
+        );
         const grouped = {};
         result.rows.forEach((report) => {
             const p = report.purok || 'Unassigned';
@@ -96,7 +112,13 @@ router.get('/:id', authenticateToken, async (req, res) => {
         if (!isValidUuid(req.params.id)) {
             return res.status(400).json({ error: 'Invalid emergency report ID' });
         }
-        const result = await db.query('SELECT * FROM "emergencyReports" WHERE "reportId" = $1', [req.params.id]);
+        const query = req.user.role === 'resident'
+            ? 'SELECT * FROM "emergencyReports" WHERE "reportId" = $1'
+            : `SELECT e.*, p."fullName" AS "residentName", p."mobileNumber" AS "residentMobile"
+               FROM "emergencyReports" e
+               JOIN profiles p ON p.id = e."userId"
+               WHERE e."reportId" = $1`;
+        const result = await db.query(query, [req.params.id]);
         if (result.rows.length === 0) {
             return res.status(404).json({ error: 'Emergency report not found' });
         }
@@ -192,14 +214,54 @@ router.patch('/:id/verify', authenticateToken, requireRole('staff', 'admin'), as
         if (!isValidUuid(req.params.id)) {
             return res.status(400).json({ error: 'Invalid emergency report ID' });
         }
+
+        const existingRes = await db.query(
+            `SELECT e.*, p.email AS "residentEmail", p."fullName" AS "residentName", p."mobileNumber" AS "residentMobile"
+             FROM "emergencyReports" e
+             JOIN profiles p ON p.id = e."userId"
+             WHERE e."reportId" = $1`,
+            [req.params.id]
+        );
+        if (existingRes.rows.length === 0) {
+            return res.status(404).json({ error: 'Emergency report not found' });
+        }
+
+        const current = existingRes.rows[0];
+        if (current.status === 'resolved') {
+            return res.status(400).json({ error: 'Resolved emergency reports cannot be re-verified' });
+        }
+
         const result = await db.query(
             'UPDATE "emergencyReports" SET status = \'verified\' WHERE "reportId" = $1 RETURNING *',
             [req.params.id]
         );
-        if (result.rows.length === 0) {
-            return res.status(404).json({ error: 'Report not found' });
-        }
-        return res.json(result.rows[0]);
+        const updated = result.rows[0];
+
+        await writeAuditLog(
+            req,
+            'EMERGENCY_VERIFIED',
+            updated.reportId,
+            `Verified ${updated.disasterType} emergency report in ${updated.purok}`,
+            { disasterType: updated.disasterType, purok: updated.purok, previousStatus: current.status }
+        );
+
+        notificationService.notifyUser({
+            userId: updated.userId,
+            email: current.residentEmail,
+            title: 'Emergency Report Verified',
+            message: `Your ${updated.disasterType} report in ${updated.purok} has been verified by barangay staff. Relief dispatch coordination is underway.`,
+            type: 'emergency',
+            relatedId: updated.reportId,
+            sendEmailFlag: true
+        }).catch((notifyErr) => {
+            console.error('Emergency verification notification error:', notifyErr);
+        });
+
+        return res.json({
+            ...updated,
+            residentName: current.residentName,
+            residentMobile: current.residentMobile
+        });
     } catch (err) {
         console.error('Error verifying emergency report:', err);
         return res.status(500).json({ error: 'Server error' });
