@@ -3,6 +3,7 @@ package com.barangay.bdms.ui.common;
 import android.content.Context;
 import android.graphics.Typeface;
 import android.util.AttributeSet;
+import android.util.TypedValue;
 import android.view.Gravity;
 
 import androidx.appcompat.widget.AppCompatTextView;
@@ -32,10 +33,20 @@ public class StatusBadge extends AppCompatTextView {
 
     private void init() {
         setGravity(Gravity.CENTER);
-        setPadding(24, 8, 24, 8);
+        int hPad = dpToPx(10);
+        int vPad = dpToPx(4);
+        setPadding(hPad, vPad, hPad, vPad);
         setTextSize(12);
         setTypeface(null, Typeface.BOLD);
         setBackgroundResource(R.drawable.bg_status_badge);
+    }
+
+    private int dpToPx(int dp) {
+        return Math.round(TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_DIP,
+                dp,
+                getResources().getDisplayMetrics()
+        ));
     }
 
     public void setStatus(String status) {

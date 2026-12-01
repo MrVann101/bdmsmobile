@@ -52,6 +52,8 @@ app.use('/api/announcements', require('./routes/announcements'));
 app.use('/api/emergency-reports', require('./routes/emergencies'));
 app.use('/api/relief-distributions', require('./routes/reliefDistributions'));
 app.use('/api/notifications', require('./routes/notifications'));
+app.use('/api/certificate-templates', require('./routes/certificateTemplates'));
+app.use('/api/audit-logs', require('./routes/auditLogs'));
 app.use('/api/admin', require('./routes/admin'));
 app.use('/api/uploads', require('./routes/uploads'));
 

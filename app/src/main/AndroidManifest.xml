@@ -82,32 +82,7 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".ui.staff.StaffEvacCenterActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
             android:name=".ui.staff.WalkInSearchActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".ui.staff.NotificationCenterActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".ui.staff.AdminHubActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".ui.staff.UserManagementActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".ui.staff.PurokManagementActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

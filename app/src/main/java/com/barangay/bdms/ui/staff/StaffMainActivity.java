@@ -2,6 +2,8 @@ package com.barangay.bdms.ui.staff;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Toast;
 
@@ -26,25 +28,36 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Single host Activity for Staff/Admin navigation (nav_graph_staff).
- * Member 2 wires the 4 Staff operational tabs (Dashboard, Complaints, Emergency, Announcements)
- * plus S1-S7 and S10 destinations.
- * Member 3 owns the dynamic 5th "Admin" tab (for role == "admin" only) and S8/S9/S11-S14.
+ * Single host Activity for Staff and Admin roles (nav_graph_staff).
+ * Builds BottomNavigationView programmatically from SessionManager.getRole():
+ *  - staff: 4 tabs ONLY (Dashboard, Complaints, Emergency, Announcements) — Admin tab omitted completely.
+ *  - admin: same 4 tabs PLUS 5th "Admin" tab opening AdminHubFragment (S13).
  */
 public class StaffMainActivity extends AppCompatActivity {
 
+    public static final String EXTRA_OPEN_ADMIN_TAB = "extra_open_admin_tab";
     public static final String EXTRA_START_DESTINATION = "extra_start_destination";
 
-    private static final Set<Integer> TOP_LEVEL_DESTINATIONS = new HashSet<>(Arrays.asList(
+    private static final Set<Integer> STAFF_TOP_LEVEL_DESTINATIONS = new HashSet<>(Arrays.asList(
             R.id.staffDashboardFragment,
             R.id.staffComplaintQueueFragment,
             R.id.emergencyResponseDashboardFragment,
             R.id.announcementComposerFragment
-            // === MEMBER 3 EXTENSION POINT: Add R.id.adminHubFragment here for admin accounts ===
+    ));
+
+    private static final Set<Integer> ADMIN_ONLY_DESTINATIONS = new HashSet<>(Arrays.asList(
+            R.id.adminHubFragment,
+            R.id.userManagementFragment,
+            R.id.userCreateFragment,
+            R.id.auditLogFragment,
+            R.id.certificateTemplateFragment,
+            R.id.notificationCenterFragment,
+            R.id.purokManagementFragment
     ));
 
     private NavController navController;
     private BottomNavigationView bottomNav;
+    private boolean isAdminSession = false;
     private boolean redirectingToLogin = false;
 
     @Override
@@ -57,11 +70,18 @@ public class StaffMainActivity extends AppCompatActivity {
             redirectToLogin();
             return;
         }
-        if (!session.isStaffOrAdmin()) {
+        if (session.isResident()) {
             startActivity(new Intent(this, ResidentMainActivity.class));
             finish();
             return;
         }
+        if (!session.isStaffOrAdmin()) {
+            ApiClient.clearToken(this);
+            redirectToLogin();
+            return;
+        }
+
+        isAdminSession = AdminGuard.isAdminRole(session.getRole());
 
         ApiClient.setSessionExpiredListener(reason -> {
             if (!isFinishing() && !isDestroyed() && !redirectingToLogin) {
@@ -75,17 +95,14 @@ public class StaffMainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_staff_main);
 
         bottomNav = findViewById(R.id.staffBottomNav);
-
-        // === MEMBER 3 EXTENSION POINT ===
-        // Staff accounts MUST have exactly 4 tabs (Dashboard, Complaints, Emergency, Announcements).
-        // Member 3 dynamically adds the 5th "Admin" menu item here ONLY when session.isAdmin() is true.
-
         NavHostFragment navHost = (NavHostFragment) getSupportFragmentManager()
                 .findFragmentById(R.id.staffNavHost);
         if (navHost == null) {
             return;
         }
         navController = navHost.getNavController();
+
+        buildRoleBasedBottomMenu(bottomNav, isAdminSession);
 
         bottomNav.setOnItemSelectedListener(item -> navigateTopLevel(item.getItemId(), null));
         bottomNav.setOnItemReselectedListener(item -> {
@@ -94,33 +111,74 @@ public class StaffMainActivity extends AppCompatActivity {
 
         navController.addOnDestinationChangedListener((controller, destination, arguments) -> {
             int id = destination.getId();
-            boolean isTopLevel = TOP_LEVEL_DESTINATIONS.contains(id);
+
+            // Defense-in-depth at the host level as well as inside every Admin Fragment
+            if (ADMIN_ONLY_DESTINATIONS.contains(id) && !AdminGuard.isAdmin(this)) {
+                Toast.makeText(this, "Not authorized", Toast.LENGTH_SHORT).show();
+                navigateTopLevel(R.id.staffDashboardFragment, null);
+                return;
+            }
+
+            boolean isTopLevel = STAFF_TOP_LEVEL_DESTINATIONS.contains(id)
+                    || (isAdminSession && id == R.id.adminHubFragment);
             bottomNav.setVisibility(isTopLevel ? View.VISIBLE : View.GONE);
-            if (isTopLevel && bottomNav.getMenu().findItem(id) != null
-                    && bottomNav.getSelectedItemId() != id) {
-                bottomNav.getMenu().findItem(id).setChecked(true);
+
+            if (isTopLevel) {
+                MenuItem menuItem = bottomNav.getMenu().findItem(id);
+                if (menuItem != null && !menuItem.isChecked()) {
+                    menuItem.setChecked(true);
+                }
             }
         });
 
         if (savedInstanceState == null && getIntent() != null) {
-            int startDest = getIntent().getIntExtra(EXTRA_START_DESTINATION, 0);
-            if (startDest != 0 && startDest != R.id.staffDashboardFragment) {
-                if (TOP_LEVEL_DESTINATIONS.contains(startDest)) {
-                    navigateTopLevel(startDest, null);
-                } else {
-                    try {
-                        navController.navigate(startDest);
-                    } catch (IllegalArgumentException | IllegalStateException ignored) {
+            if (isAdminSession && getIntent().getBooleanExtra(EXTRA_OPEN_ADMIN_TAB, false)) {
+                navigateTopLevel(R.id.adminHubFragment, null);
+            } else {
+                int startDest = getIntent().getIntExtra(EXTRA_START_DESTINATION, 0);
+                if (startDest != 0 && startDest != R.id.staffDashboardFragment) {
+                    if (STAFF_TOP_LEVEL_DESTINATIONS.contains(startDest)
+                            || (isAdminSession && startDest == R.id.adminHubFragment)) {
+                        navigateTopLevel(startDest, null);
+                    } else if (!ADMIN_ONLY_DESTINATIONS.contains(startDest) || isAdminSession) {
+                        try {
+                            navController.navigate(startDest);
+                        } catch (IllegalArgumentException | IllegalStateException ignored) {
+                        }
                     }
                 }
             }
         }
     }
 
+    /**
+     * Populates BottomNavigationView with 4 tabs for staff and 5 tabs for admin.
+     * The Admin tab is never added to a staff account's menu (never inflate-and-hide).
+     */
+    private void buildRoleBasedBottomMenu(BottomNavigationView navView, boolean isAdmin) {
+        Menu menu = navView.getMenu();
+        menu.clear();
+
+        menu.add(Menu.NONE, R.id.staffDashboardFragment, 0, "Dashboard")
+                .setIcon(R.drawable.ic_nav_dashboard);
+        menu.add(Menu.NONE, R.id.staffComplaintQueueFragment, 1, "Complaints")
+                .setIcon(R.drawable.ic_nav_complaints);
+        menu.add(Menu.NONE, R.id.emergencyResponseDashboardFragment, 2, "Emergency")
+                .setIcon(R.drawable.ic_nav_emergency);
+        menu.add(Menu.NONE, R.id.announcementComposerFragment, 3, "Announcements")
+                .setIcon(R.drawable.ic_nav_announcements);
+
+        if (isAdmin) {
+            menu.add(Menu.NONE, R.id.adminHubFragment, 4, "Admin")
+                    .setIcon(R.drawable.ic_nav_admin);
+        }
+    }
+
     @Override
     protected void onStart() {
         super.onStart();
-        if (SessionManager.getInstance(this).isLoggedIn()) {
+        SessionManager session = SessionManager.getInstance(this);
+        if (session.isLoggedIn()) {
             NotificationSocketManager.getInstance().connect(this);
         } else if (!redirectingToLogin) {
             redirectingToLogin = true;
@@ -158,8 +216,12 @@ public class StaffMainActivity extends AppCompatActivity {
         }
     }
 
-    private boolean navigateTopLevel(@IdRes int destinationId, @Nullable Bundle args) {
+    public boolean navigateTopLevel(int destinationId, @Nullable Bundle args) {
         if (navController == null) return false;
+        if (ADMIN_ONLY_DESTINATIONS.contains(destinationId) && !AdminGuard.isAdmin(this)) {
+            Toast.makeText(this, "Not authorized", Toast.LENGTH_SHORT).show();
+            return false;
+        }
         NavDestination current = navController.getCurrentDestination();
         if (current != null && current.getId() == destinationId) {
             return true;

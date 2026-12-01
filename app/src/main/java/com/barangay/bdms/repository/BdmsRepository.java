@@ -198,4 +198,62 @@ public class BdmsRepository {
     public Call<WalkInRegistrationResponse> registerWalkInResident(Map<String, Object> body) {
         return apiService.registerWalkInResident(body);
     }
+
+    // === MEMBER 3 (Admin Governance & Configuration) ===
+
+    public Call<List<AuditLog>> getAuditLogs(@Nullable String action, @Nullable String query) {
+        return apiService.getAuditLogs(action, query);
+    }
+
+    public Call<CertificateTemplate> getCertificateTemplate(String documentType) {
+        return apiService.getCertificateTemplate(documentType);
+    }
+
+    public Call<CertificateTemplate> updateCertificateTemplateMultipart(
+            String documentType,
+            RequestBody officialName,
+            RequestBody officialTitle,
+            @Nullable MultipartBody.Part seal,
+            @Nullable MultipartBody.Part signature
+    ) {
+        return apiService.updateCertificateTemplateMultipart(
+                documentType,
+                officialName,
+                officialTitle,
+                seal,
+                signature
+        );
+    }
+
+    public Call<List<Notification>> getAllNotifications(@Nullable String deliveryStatus) {
+        return apiService.getAllNotifications(deliveryStatus);
+    }
+
+    public Call<Notification> retryNotification(String id) {
+        return apiService.retryNotification(id);
+    }
+
+    public Call<Notification> cancelNotification(String id) {
+        return apiService.cancelNotification(id);
+    }
+
+    public Call<List<Profile>> searchAdminUsers(@Nullable String query) {
+        return apiService.searchAdminUsers(query);
+    }
+
+    public Call<AdminUserCreateResponse> createAdminUser(Map<String, Object> body) {
+        return apiService.createAdminUser(body);
+    }
+
+    public Call<Profile> updateUserRole(String id, Map<String, String> body) {
+        return apiService.updateUserRole(id, body);
+    }
+
+    public Call<Profile> updateUserActiveStatus(String id, Map<String, Boolean> body) {
+        return apiService.updateUserActiveStatus(id, body);
+    }
+
+    public Call<Purok> createPurok(Map<String, String> body) {
+        return apiService.createPurok(body);
+    }
 }

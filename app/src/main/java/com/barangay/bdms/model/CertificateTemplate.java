@@ -1,6 +1,8 @@
 package com.barangay.bdms.model;
 
 import com.google.gson.annotations.SerializedName;
+
+import java.time.OffsetDateTime;
 import java.util.UUID;
 
 public class CertificateTemplate {
@@ -22,6 +24,12 @@ public class CertificateTemplate {
     @SerializedName("officialTitle")
     private String officialTitle;
 
+    @SerializedName("updatedAt")
+    private OffsetDateTime updatedAt;
+
+    public CertificateTemplate() {
+    }
+
     public CertificateTemplate(UUID templateId, String documentType,
                                String sealUrl, String signatureUrl,
                                String officialName, String officialTitle) {
@@ -34,11 +42,15 @@ public class CertificateTemplate {
     }
 
     public boolean isConfigured() {
-        return sealUrl != null && signatureUrl != null;
+        return sealUrl != null && !sealUrl.trim().isEmpty()
+                && signatureUrl != null && !signatureUrl.trim().isEmpty();
     }
 
     public UUID getTemplateId() { return templateId; }
     public String getDocumentType() { return documentType; }
+    public String getSealUrl() { return sealUrl; }
+    public String getSignatureUrl() { return signatureUrl; }
     public String getOfficialName() { return officialName; }
     public String getOfficialTitle() { return officialTitle; }
+    public OffsetDateTime getUpdatedAt() { return updatedAt; }
 }

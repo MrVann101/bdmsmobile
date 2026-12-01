@@ -12,6 +12,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonPrimitive;
 import com.google.gson.JsonSerializationContext;
@@ -135,10 +136,12 @@ public class ApiClient {
                         @Override
                         public Response intercept(Chain chain) throws IOException {
                             Request original = chain.request();
-                            String token = jwtToken;
-                            if ((token == null || token.isEmpty()) && sessionManager != null) {
+                            String token;
+                            if (sessionManager != null) {
                                 token = sessionManager.getToken();
                                 jwtToken = token;
+                            } else {
+                                token = jwtToken;
                             }
                             Request outgoing = original;
                             boolean sentAuthHeader = false;
@@ -218,6 +221,9 @@ public class ApiClient {
                 Type typeOfSrc,
                 JsonSerializationContext context
         ) {
+            if (src == null) {
+                return JsonNull.INSTANCE;
+            }
             return new JsonPrimitive(DateTimeFormatter.ISO_OFFSET_DATE_TIME.format(src));
         }
 

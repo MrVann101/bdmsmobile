@@ -19,7 +19,9 @@ function createUploadMiddleware(subDir) {
         },
         filename: (_req, file, cb) => {
             const rawExt = path.extname(file.originalname || '').toLowerCase();
-            const safeExt = ALLOWED_EXTENSIONS.has(rawExt) ? rawExt : '.jpg';
+            const mime = (file.mimetype || '').toLowerCase();
+            const mimeExt = mime === 'image/png' ? '.png' : (mime === 'image/webp' ? '.webp' : '.jpg');
+            const safeExt = ALLOWED_EXTENSIONS.has(rawExt) ? rawExt : mimeExt;
             cb(null, `${Date.now()}-${crypto.randomUUID()}${safeExt}`);
         }
     });

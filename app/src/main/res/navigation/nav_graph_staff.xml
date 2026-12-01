@@ -114,7 +114,61 @@
         android:name="com.barangay.bdms.ui.staff.WalkInRequestFragment"
         android:label="Walk-In Request" />
 
-    <!-- === MEMBER 3 EXTENSION POINT (Admin Screens: S13, S12, S8, S9, S11, S14) === -->
-    <!-- Add AdminHubFragment (S13) and child Admin destinations here. -->
+    <!-- === MEMBER 3 (Admin Governance Screens: S13, S8, S9, S11, S12, S14) === -->
+
+    <fragment
+        android:id="@+id/adminHubFragment"
+        android:name="com.barangay.bdms.ui.staff.AdminHubFragment"
+        android:label="Admin Hub">
+        <action
+            android:id="@+id/action_adminHub_to_userManagement"
+            app:destination="@id/userManagementFragment" />
+        <action
+            android:id="@+id/action_adminHub_to_auditLog"
+            app:destination="@id/auditLogFragment" />
+        <action
+            android:id="@+id/action_adminHub_to_certificateTemplate"
+            app:destination="@id/certificateTemplateFragment" />
+        <action
+            android:id="@+id/action_adminHub_to_notificationCenter"
+            app:destination="@id/notificationCenterFragment" />
+        <action
+            android:id="@+id/action_adminHub_to_purokManagement"
+            app:destination="@id/purokManagementFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/userManagementFragment"
+        android:name="com.barangay.bdms.ui.staff.UserManagementFragment"
+        android:label="User Management">
+        <action
+            android:id="@+id/action_userManagement_to_userCreate"
+            app:destination="@id/userCreateFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/userCreateFragment"
+        android:name="com.barangay.bdms.ui.staff.UserCreateFragment"
+        android:label="Create Staff / Admin" />
+
+    <fragment
+        android:id="@+id/auditLogFragment"
+        android:name="com.barangay.bdms.ui.staff.AuditLogFragment"
+        android:label="Audit Log" />
+
+    <fragment
+        android:id="@+id/certificateTemplateFragment"
+        android:name="com.barangay.bdms.ui.staff.CertificateTemplateFragment"
+        android:label="Certificate Templates" />
+
+    <fragment
+        android:id="@+id/notificationCenterFragment"
+        android:name="com.barangay.bdms.ui.staff.NotificationCenterFragment"
+        android:label="Notification Center" />
+
+    <fragment
+        android:id="@+id/purokManagementFragment"
+        android:name="com.barangay.bdms.ui.staff.PurokManagementFragment"
+        android:label="Manage Puroks" />
 
 </navigation>
