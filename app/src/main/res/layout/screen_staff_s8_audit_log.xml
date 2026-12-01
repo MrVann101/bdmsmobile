@@ -1,320 +1,147 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/colorSurface"
-    android:fillViewport="true">
+    android:background="@color/colorBackground">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp"
-        android:paddingBottom="40dp">
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
-        <!-- Top Header Bar -->
+        <!-- Top Header Bar with Back Arrow to S13 -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="64dp"
-            android:orientation="horizontal"
+            android:layout_height="wrap_content"
+            android:background="@color/colorSurface"
+            android:elevation="2dp"
             android:gravity="center_vertical"
-            android:layout_marginBottom="12dp">
+            android:orientation="horizontal"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="10dp">
 
             <ImageButton
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:id="@+id/btnBackAuditLog"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:src="@android:drawable/ic_menu_revert"
-                android:contentDescription="Go back" />
+                android:contentDescription="Back to Admin Hub"
+                android:src="@drawable/ic_arrow_back"
+                app:tint="@color/colorTextPrimary" />
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
                 android:layout_weight="1"
-                android:orientation="vertical"
-                android:layout_marginStart="8dp">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Evacuation Center Operations" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/colorTextPrimary"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Capacity: 18% (Normal Surge) • Covered Court Evac Depot" android:textSize="11sp" android:textColor="@color/colorTextSecondary"/>
-            </LinearLayout>
-
-            <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@android:drawable/ic_menu_more" app:tint="@color/colorTextPrimary" android:contentDescription="More" android:background="?attr/selectableItemBackgroundBorderless" android:padding="4dp"/>
-        </LinearLayout>
-
-        <!-- Code Blue Alert Ribbon -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:background="@color/statusCompletedBg"
-            android:padding="12dp"
-            android:layout_marginBottom="16dp"
-            android:gravity="center_vertical">
-            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@android:drawable/ic_menu_report_image" app:tint="@color/statusCompletedText" android:contentDescription="Alert" android:layout_marginEnd="10dp"/>
-            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CODE BLUE • EMERG-044" android:textSize="11sp" android:textStyle="bold" android:textColor="@color/statusCompletedText"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Elevated Flood Surge • Purok 3/4 Ri..." android:textSize="12sp" android:textColor="@color/colorTextPrimary"/>
-            </LinearLayout>
-            <com.google.android.material.button.MaterialButton
-                android:layout_width="wrap_content"
-                android:layout_height="36dp"
-                android:text="Log →"
-                android:textSize="11sp"
-                android:textColor="@color/white"
-                app:backgroundTint="@color/statusCompletedText"
-                app:cornerRadius="6dp" />
-        </LinearLayout>
-
-        <!-- Shelter Command Depot Hero Card -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/colorSurface"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="1dp"
-            app:strokeColor="@color/colorOutline"
-            app:strokeWidth="1dp"
-            android:layout_marginBottom="20dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:layout_marginBottom="4dp">
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="SHELTER COMMAND DEPOT" android:textSize="10sp" android:textStyle="bold" android:textColor="@color/colorTextSecondary" android:textAllCaps="true"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="● 18% Occupied" android:textSize="11sp" android:textStyle="bold" android:textColor="@color/statusCompletedText" android:background="@color/statusCompletedBg" android:paddingHorizontal="8dp" android:paddingVertical="2dp"/>
-                </LinearLayout>
+                android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Purok 4 Covered Court..."
+                    android:text="Audit Log"
+                    android:textColor="@color/colorTextPrimary"
                     android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/colorTextPrimary"
-                    android:layout_marginBottom="2dp" />
+                    android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Fallback: San Dionisio Elementary School Gym (Standby)"
-                    android:textSize="11sp"
+                    android:text="Immutable compliance log (read-only)"
                     android:textColor="@color/colorTextSecondary"
-                    android:layout_marginBottom="12dp" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:layout_marginBottom="4dp">
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="12 of 65 Family Modular Tents Filled" android:textSize="11sp" android:textColor="@color/colorTextSecondary"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="48 / 260 Persons Sheltered" android:textSize="11sp" android:textStyle="bold" android:textColor="@color/colorPrimary"/>
-                </LinearLayout>
-
-                <View android:layout_width="match_parent" android:layout_height="6dp" android:background="@color/colorPrimary" android:layout_marginBottom="16dp"/>
-
-                <!-- 2x2 Stats Grid -->
-                <GridLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:columnCount="2"
-                    android:alignmentMode="alignMargins"
-                    android:columnOrderPreserved="false"
-                    android:layout_marginBottom="16dp">
-
-                    <com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="3dp" app:cardBackgroundColor="@color/colorBackground" app:cardCornerRadius="8dp" app:cardElevation="0dp">
-                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="10dp">
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Families Intake" android:textSize="10sp" android:textColor="@color/colorTextSecondary"/>
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="12" android:textSize="20sp" android:textStyle="bold" android:textColor="@color/colorTextPrimary"/>
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="48 Registered Individuals" android:textSize="10sp" android:textColor="@color/colorTextSecondary"/>
-                        </LinearLayout>
-                    </com.google.android.material.card.MaterialCardView>
-
-                    <com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="3dp" app:cardBackgroundColor="@color/colorBackground" app:cardCornerRadius="8dp" app:cardElevation="0dp">
-                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="10dp">
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Vulnerable Persons" android:textSize="10sp" android:textColor="@color/colorTextSecondary"/>
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="7" android:textSize="20sp" android:textStyle="bold" android:textColor="@color/colorTextPrimary"/>
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="4 Sr • 2 PWD • 1 Infant" android:textSize="10sp" android:textColor="@color/colorTextSecondary"/>
-                        </LinearLayout>
-                    </com.google.android.material.card.MaterialCardView>
-
-                    <com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="3dp" app:cardBackgroundColor="@color/colorBackground" app:cardCornerRadius="8dp" app:cardElevation="0dp">
-                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="10dp">
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Medical Triage" android:textSize="10sp" android:textColor="@color/colorTextSecondary"/>
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2" android:textSize="20sp" android:textStyle="bold" android:textColor="@color/statusRejectedText"/>
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Mild Hypertension" android:textSize="10sp" android:textColor="@color/colorTextSecondary"/>
-                        </LinearLayout>
-                    </com.google.android.material.card.MaterialCardView>
-
-                    <com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="3dp" app:cardBackgroundColor="@color/colorBackground" app:cardCornerRadius="8dp" app:cardElevation="0dp">
-                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="10dp">
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DSWD Food Packs" android:textSize="10sp" android:textColor="@color/colorTextSecondary"/>
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="138" android:textSize="20sp" android:textStyle="bold" android:textColor="@color/colorPrimary"/>
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="4-Day Buffer On-Site" android:textSize="10sp" android:textColor="@color/colorTextSecondary"/>
-                        </LinearLayout>
-                    </com.google.android.material.card.MaterialCardView>
-                </GridLayout>
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnIntakeEvacuee"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:text="👤 + Intake New Evacuee / Family (S9)"
-                    android:textSize="13sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/white"
-                    app:backgroundTint="@color/colorPrimary"
-                    app:cornerRadius="8dp" />
+                    android:textSize="12sp" />
             </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
 
-        <!-- Registered Households Header -->
+            <com.barangay.bdms.ui.common.StatusBadge
+                android:id="@+id/badgeAuditReadOnly"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp" />
+        </LinearLayout>
+
+        <!-- Search & Action Filter -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginBottom="12dp">
-            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Registered Households" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/colorTextPrimary"/>
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sort by Time ▾" android:textSize="12sp" android:textColor="@color/colorTextSecondary"/>
-        </LinearLayout>
+            android:background="@color/colorSurface"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="8dp">
 
-        <!-- Search Bar -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:orientation="horizontal"
-            android:background="@drawable/badge_background"
-            android:gravity="center_vertical"
-            android:paddingHorizontal="12dp"
-            android:layout_marginBottom="16dp">
-            <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@android:drawable/ic_menu_search" app:tint="@color/colorTextSecondary" android:contentDescription="Search" android:layout_marginEnd="8dp"/>
-            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Search evacuee name, tent #, purok origin..." android:textSize="12sp" android:textColor="@color/colorTextSecondary"/>
-            <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@android:drawable/ic_menu_manage" app:tint="@color/colorTextSecondary" android:contentDescription="Filter"/>
-        </LinearLayout>
-
-        <!-- Household Card 1: Elena Ramos -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/colorSurface"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="1dp"
-            app:strokeColor="@color/colorOutline"
-            app:strokeWidth="1dp"
-            android:layout_marginBottom="12dp">
-
-            <LinearLayout
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilAuditSearch"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
+                android:hint="Search action, actor, or details"
+                app:boxCornerRadiusBottomEnd="8dp"
+                app:boxCornerRadiusBottomStart="8dp"
+                app:boxCornerRadiusTopEnd="8dp"
+                app:boxCornerRadiusTopStart="8dp"
+                app:endIconMode="clear_text">
 
-                <LinearLayout
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etAuditSearch"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:layout_marginBottom="4dp">
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Tent B-02"
-                        android:textSize="11sp"
-                        android:textStyle="bold"
-                        android:textColor="@color/statusRejectedText"
-                        android:background="@color/statusRejectedBg"
-                        android:paddingHorizontal="8dp"
-                        android:paddingVertical="3dp"
-                        android:layout_marginEnd="8dp" />
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:scrollbars="none">
 
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="EVAC-2024-0012"
-                        android:fontFamily="monospace"
-                        android:textSize="11sp"
-                        android:textColor="@color/colorTextSecondary" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="4 Members"
-                        android:textSize="11sp"
-                        android:textStyle="bold"
-                        android:textColor="@color/statusCompletedText"
-                        android:background="@color/statusCompletedBg"
-                        android:paddingHorizontal="8dp"
-                        android:paddingVertical="3dp" />
-                </LinearLayout>
-
-                <TextView
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipGroupAuditActions"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Elena Ramos Household"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/colorTextPrimary"
-                    android:layout_marginBottom="2dp" />
+                    app:selectionRequired="true"
+                    app:singleLine="true"
+                    app:singleSelection="true" />
+            </HorizontalScrollView>
+        </LinearLayout>
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Purok 3 Riverside • EMERG-044 Rescue (12m ago)"
-                    android:textSize="12sp"
-                    android:textColor="@color/colorTextSecondary"
-                    android:layout_marginBottom="10dp" />
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/colorOutline" />
 
-                <!-- Medical Triage Alert -->
-                <LinearLayout
+        <!-- Audit Log List -->
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/swipeAuditLog"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvAuditLogs"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:background="@color/colorBackground"
-                    android:padding="10dp"
-                    android:layout_marginBottom="12dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Head: Elena Ramos (68 y/o) — ⚠ Bedridden Case" android:textSize="11sp" android:textStyle="bold" android:textColor="@color/statusRejectedText"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Family profile: 3 Seniors, 1 Adult dependent caregiver" android:textSize="11sp" android:textColor="@color/colorTextSecondary" android:layout_marginTop="2dp"/>
-                </LinearLayout>
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false"
+                    android:padding="12dp" />
 
-                <LinearLayout
+                <com.barangay.bdms.ui.common.EmptyStateView
+                    android:id="@+id/emptyAuditLogs"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-                    <com.google.android.material.button.MaterialButton
-                        android:layout_width="0dp"
-                        android:layout_height="38dp"
-                        android:layout_weight="1"
-                        android:text="View Profile"
-                        android:textSize="11sp"
-                        android:textColor="@color/colorTextPrimary"
-                        app:backgroundTint="@color/colorBackground"
-                        app:cornerRadius="6dp"
-                        android:layout_marginEnd="4dp"/>
-                    <com.google.android.material.button.MaterialButton
-                        android:layout_width="0dp"
-                        android:layout_height="38dp"
-                        android:layout_weight="1"
-                        android:text="Assign Cot / Medic"
-                        android:textSize="11sp"
-                        android:textColor="@color/white"
-                        app:backgroundTint="@color/colorPrimary"
-                        app:cornerRadius="6dp"
-                        android:layout_marginStart="4dp"/>
-                </LinearLayout>
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
+                    android:layout_height="match_parent"
+                    android:visibility="gone" />
+            </FrameLayout>
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
     </LinearLayout>
-</ScrollView>
+
+    <com.barangay.bdms.ui.common.LoadingOverlay
+        android:id="@+id/loadingOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</FrameLayout>

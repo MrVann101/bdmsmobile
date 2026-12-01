@@ -12,6 +12,12 @@ public class Notification {
     @SerializedName("userId")
     private UUID userId;
 
+    @SerializedName("recipientName")
+    private String recipientName;
+
+    @SerializedName("recipientEmail")
+    private String recipientEmail;
+
     @SerializedName("title")
     private String title;
 
@@ -61,6 +67,8 @@ public class Notification {
 
     public UUID getNotificationId() { return notificationId; }
     public UUID getUserId() { return userId; }
+    public String getRecipientName() { return recipientName; }
+    public String getRecipientEmail() { return recipientEmail; }
     public String getTitle() { return title; }
     public String getMessage() { return message; }
     public String getType() { return type; }

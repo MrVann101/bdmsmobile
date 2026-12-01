@@ -2,6 +2,8 @@ package com.barangay.bdms.model;
 
 import com.google.gson.annotations.SerializedName;
 
+import java.time.OffsetDateTime;
+
 public class Purok {
     @SerializedName("name")
     private String name;
@@ -10,7 +12,7 @@ public class Purok {
     private String description;
 
     @SerializedName("createdAt")
-    private String createdAt;
+    private OffsetDateTime createdAt;
 
     public Purok() {
     }
@@ -22,5 +24,5 @@ public class Purok {
 
     public String getName() { return name; }
     public String getDescription() { return description; }
-    public String getCreatedAt() { return createdAt; }
+    public OffsetDateTime getCreatedAt() { return createdAt; }
 }

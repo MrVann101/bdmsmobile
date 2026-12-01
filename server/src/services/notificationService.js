@@ -157,12 +157,77 @@ async function broadcastToPurok({
     return results;
 }
 
+async function retryNotificationEmail(notificationId) {
+    const lookup = await db.query(
+        `SELECT n."notificationId", n.title, n.message, n."deliveryStatus", p.email
+         FROM notifications n
+         JOIN profiles p ON p.id = n."userId"
+         WHERE n."notificationId" = $1`,
+        [notificationId]
+    );
+    if (lookup.rows.length === 0) {
+        return { found: false, invalidState: false, success: false, error: 'Notification not found', notification: null };
+    }
+
+    const row = lookup.rows[0];
+    if (row.deliveryStatus !== 'failed') {
+        return {
+            found: true,
+            invalidState: true,
+            success: false,
+            error: 'Only failed notifications can be retried',
+            notification: row
+        };
+    }
+
+    const result = await sendNotificationEmail({
+        notificationId: row.notificationId,
+        toEmail: row.email,
+        subject: row.title,
+        text: row.message,
+        html: `<p>${row.message}</p>`
+    });
+    return {
+        found: true,
+        invalidState: false,
+        ...result
+    };
+}
+
+async function cancelNotification(notificationId, client = db) {
+    const lookup = await client.query(
+        'SELECT "notificationId", "deliveryStatus" FROM notifications WHERE "notificationId" = $1',
+        [notificationId]
+    );
+    if (lookup.rows.length === 0) {
+        return { found: false, invalidState: false, notification: null };
+    }
+    if (lookup.rows[0].deliveryStatus !== 'pending') {
+        return { found: true, invalidState: true, notification: lookup.rows[0] };
+    }
+
+    const updated = await client.query(
+        `UPDATE notifications
+         SET "deliveryStatus" = 'cancelled'
+         WHERE "notificationId" = $1 AND "deliveryStatus" = 'pending'
+         RETURNING *`,
+        [notificationId]
+    );
+    return {
+        found: true,
+        invalidState: updated.rows.length === 0,
+        notification: updated.rows[0] || lookup.rows[0]
+    };
+}
+
 module.exports = {
     setIo,
     getIo,
     emitToUser,
     pushInApp,
     sendNotificationEmail,
+    retryNotificationEmail,
+    cancelNotification,
     notifyUser,
     broadcastToPurok
 };

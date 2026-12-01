@@ -135,6 +135,8 @@ public interface ApiService {
     @POST("relief-distributions")
     Call<ReliefDistribution> dispatchRelief(@Body Map<String, Object> body);
 
+    // === MEMBER 3 (Admin Endpoints) ===
+
     @GET("notifications")
     Call<List<Notification>> getAllNotifications(@Query("deliveryStatus") String deliveryStatus);
 
@@ -150,14 +152,24 @@ public interface ApiService {
     @PUT("certificate-templates/{documentType}")
     Call<CertificateTemplate> updateCertificateTemplate(@Path("documentType") String documentType, @Body Map<String, Object> body);
 
+    @Multipart
+    @PUT("certificate-templates/{documentType}")
+    Call<CertificateTemplate> updateCertificateTemplateMultipart(
+            @Path("documentType") String documentType,
+            @Part("officialName") RequestBody officialName,
+            @Part("officialTitle") RequestBody officialTitle,
+            @Part MultipartBody.Part seal,
+            @Part MultipartBody.Part signature
+    );
+
     @GET("audit-logs")
-    Call<List<AuditLog>> getAuditLogs();
+    Call<List<AuditLog>> getAuditLogs(@Query("action") String action, @Query("q") String query);
 
     @GET("admin/users")
     Call<List<Profile>> searchAdminUsers(@Query("q") String query);
 
     @POST("admin/users")
-    Call<Profile> createAdminUser(@Body Map<String, Object> body);
+    Call<AdminUserCreateResponse> createAdminUser(@Body Map<String, Object> body);
 
     @PATCH("admin/users/{id}/role")
     Call<Profile> updateUserRole(@Path("id") String id, @Body Map<String, String> body);
